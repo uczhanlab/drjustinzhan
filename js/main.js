@@ -118,8 +118,7 @@
     bio() {
       const p = D.person;
       return `
-        <p class="text-sm font-semibold uppercase tracking-widest text-uc-red">${esc(p.chair)}</p>
-        <h1 class="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-uc-charcoal leading-tight">${esc(p.name)}</h1>
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-uc-charcoal leading-tight">${esc(p.name)}</h1>
         <p class="mt-3 text-base sm:text-lg text-uc-charcoal/80">${esc(p.title)}, ${esc(p.department)}<br>${esc(p.college)}, ${esc(p.university)}</p>
         <div class="mt-6 sm:mt-8 space-y-4 text-sm sm:text-base leading-relaxed text-uc-charcoal/90">
           ${p.bio.map(par => `<p>${par}</p>`).join('')}
