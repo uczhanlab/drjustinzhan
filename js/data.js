@@ -222,15 +222,11 @@ window.SITE_DATA = {
     { term: "Current", code: "CS 7063", title: "Advanced Machine Learning", level: "Graduate",
       description: "Students examine how kernel methods, regularization, and sample size affect learning, with applications to ranking and clustering." },
     { term: "Current", code: "CS 7064", title: "Trustworthy Machine Learning", level: "Graduate",
-      description: "Students examine how to assess a model’s reliability, fairness, and robustness when it encounters unfamiliar data." },
-    { term: "Past", title: "Artificial Intelligence", level: "Graduate",
-      description: "The course explores how intelligent systems search for solutions, represent knowledge, and reason under uncertainty." },
-    { term: "Past", title: "Information Security and Privacy", level: "Graduate",
-      description: "Students examine how to protect sensitive information and limit what others can infer from shared data." },
-    { term: "Past", title: "Blockchain Technologies", level: "Graduate",
-      description: "The course examines how distributed ledgers record transactions and how participants agree on a shared history." },
-    { term: "Past", title: "Foundational Programming", level: "Undergraduate",
-      description: "Students learn to break problems into steps, write programs using loops and functions, and find errors in their code." }
+      description: "The course examines what makes a machine learning model trustworthy and how to assess its predictions." },
+    { term: "Past", title: "Artificial Intelligence", level: "Graduate" },
+    { term: "Past", title: "Information Security and Privacy", level: "Graduate" },
+    { term: "Past", title: "Blockchain Technologies", level: "Graduate" },
+    { term: "Past", title: "Foundational Programming", level: "Undergraduate" }
   ],
 
   // -------------------------------------------------------------------
