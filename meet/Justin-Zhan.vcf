@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Zhan;Justin;;Dr.;
+FN:Dr. Justin Zhan
+ORG:University of Cincinnati;Department of Computer Science
+TITLE:Professor and Department Head
+EMAIL;TYPE=INTERNET,WORK:justin.zhan@uc.edu
+TEL;TYPE=WORK,VOICE:+15135567616
+URL;TYPE=WORK:https://justinzhan.com/
+item1.URL:https://www.linkedin.com/in/justin-zhan-366981256
+item1.X-ABLabel:LinkedIn
+item2.URL:https://scholar.google.com/citations?user=3klqaJMAAAAJ&hl=en
+item2.X-ABLabel:Google Scholar
+END:VCARD
