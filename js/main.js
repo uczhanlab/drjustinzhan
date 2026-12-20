@@ -36,21 +36,13 @@
 
     el.innerHTML = `
       <header class="bg-uc-charcoal text-white">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3 grid grid-cols-[1fr_auto] items-center gap-y-2 lg:flex lg:gap-6">
-          <a href="index.html" class="flex items-center gap-3 leading-tight shrink-0">
-            <img src="${esc(D.person.headshot)}" alt=""
-                class="h-9 w-9 rounded-full object-cover ring-2 ring-white/20 shrink-0"
-                onerror="this.style.display='none'">
-            <span class="flex flex-col">
-              <span class="font-serif text-base sm:text-lg font-semibold leading-tight">${esc(D.person.name)}</span>
-              <span class="text-[10px] sm:text-xs tracking-wide uppercase text-white/65">${esc(D.person.university)}</span>
-            </span>
-          </a>
-          <nav class="col-span-2 row-start-2 flex flex-wrap justify-between sm:justify-start sm:gap-x-6 lg:ml-auto gap-y-2 text-[13px] min-[375px]:text-sm font-medium items-center" aria-label="Primary">
+        <div class="mx-auto grid min-h-[90px] max-w-[1216px] grid-cols-[1fr_auto] items-center gap-y-2.5 px-[18px] pt-3.5 pb-1.5 min-[1000px]:grid-cols-[1fr_auto_1fr] min-[1000px]:px-8 min-[1000px]:py-0">
+          <a href="index.html" class="justify-self-start font-serif font-semibold text-[23px] min-[375px]:text-[27px] min-[1000px]:text-[30px] leading-[1.15] tracking-[-0.65px] whitespace-nowrap">${esc(D.person.name)}</a>
+          <nav class="col-span-2 row-start-2 flex flex-wrap justify-center items-center gap-x-[clamp(10px,3.4vw,19px)] min-[561px]:gap-x-[26px] min-[1000px]:col-span-1 min-[1000px]:row-start-1 min-[1000px]:col-start-2 text-[clamp(12px,3.36vw,14px)] leading-5 font-medium" aria-label="Primary">
             ${navLinks}
           </nav>
           <a href="https://cincysi.si" target="_blank" rel="noopener"
-             class="row-start-1 col-start-2 inline-flex items-center justify-center gap-1 rounded-lg bg-uc-red px-2.5 sm:px-4 h-8 text-[13px] min-[375px]:text-sm leading-none font-semibold text-white hover:bg-uc-deep transition-colors whitespace-nowrap">
+             class="justify-self-end inline-flex items-center gap-1.5 rounded-lg bg-uc-red px-[11px] h-8 text-[13px] min-[561px]:px-4 min-[561px]:h-9 min-[561px]:text-sm leading-none font-semibold text-white hover:bg-uc-deep transition-colors whitespace-nowrap">
             CincySI Lab <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -99,29 +91,30 @@
   // ---- RENDERERS ----
   const RENDER = {
 
+    appointment() {
+      const p = D.person;
+      return `
+        <h1 class="font-serif font-bold">${esc(p.title)}</h1>
+        <p>${esc(p.college)}<br>${esc(p.university)}</p>`;
+    },
+
     headshot() {
       const p = D.person;
       return `
-        <figure class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 overflow-hidden md:sticky md:top-24 max-w-xs mx-auto w-full">
-          <div class="relative aspect-[4/5] bg-gradient-to-br from-uc-charcoal to-uc-deep">
-            <img src="${esc(p.headshot)}" alt="Portrait of ${esc(p.name)}"
-                 class="absolute inset-0 h-full w-full object-cover" onerror="this.parentElement.hidden=true">
-          </div>
-          <figcaption class="p-5 text-sm space-y-1.5">
-            <p class="text-uc-charcoal/70 text-xs leading-relaxed">${esc(p.office)}</p>
-            <p><a class="text-uc-red hover:underline font-medium" href="mailto:${esc(p.email)}">${esc(p.email)}</a></p>
-            <p class="text-uc-charcoal/70">${esc(p.phone)}</p>
+        <figure class="contact">
+          <img src="${esc(p.headshot)}" alt="Portrait of ${esc(p.name)}" width="1365" height="2048">
+          <figcaption>
+            <a class="text-[#bd001c] hover:underline" href="mailto:${esc(p.email)}">${esc(p.email)}</a>
+            <a class="justify-self-end hover:underline" href="tel:+1${p.phone.replace(/\D/g, '')}">${esc(p.phone)}</a>
+            <address>${p.office.split(' · ').map(esc).join('<br>')}</address>
           </figcaption>
         </figure>`;
     },
 
     bio() {
-      const p = D.person;
       return `
-        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-uc-charcoal leading-tight">${esc(p.name)}</h1>
-        <p class="mt-3 text-base sm:text-lg text-uc-charcoal/80">${esc(p.title)}, ${esc(p.department)}<br>${esc(p.college)}, ${esc(p.university)}</p>
-        <div class="mt-6 sm:mt-8 space-y-4 text-sm sm:text-base leading-relaxed text-uc-charcoal/90">
-          ${p.bio.map(par => `<p>${par}</p>`).join('')}
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-uc-charcoal/90">
+          ${D.person.bio.map(par => `<p>${par}</p>`).join('')}
         </div>`;
     },
 
@@ -242,21 +235,6 @@
           </div>
         </article>`).join('');
       return `<div class="space-y-4">${renderGrants(D.grants)}</div>`;
-    },
-
-    awards() {
-      if (!D.awards || !D.awards.length) return emptyState('Awards coming soon.');
-      return `
-        <ol class="divide-y divide-uc-charcoal/15">
-          ${D.awards.map(a => `
-            <li class="flex gap-3 sm:gap-4 py-5 first:pt-0 last:pb-0">
-              <span class="shrink-0 w-10 text-sm font-bold text-uc-red tabular-nums pt-0.5">${esc(a.year)}</span>
-              <div class="min-w-0">
-                <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(a.title)}</p>
-                <p class="mt-0.5 text-sm text-uc-charcoal/60">${esc(a.body)}</p>
-              </div>
-            </li>`).join('')}
-        </ol>`;
     }
   };
 
