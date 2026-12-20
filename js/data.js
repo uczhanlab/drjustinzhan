@@ -34,7 +34,7 @@ window.SITE_DATA = {
   // -------------------------------------------------------------------
   person: {
     name: "Justin Zhan",
-    title: "Professor and Head of Computer Science",
+    title: "Fred A. & Juliet Esselborn Geier Chair Professor and Head of the Department of Computer Science",
     department: "Department of Computer Science",
     college: "College of Engineering and Applied Science",
     university: "University of Cincinnati",
