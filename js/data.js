@@ -264,8 +264,8 @@ window.SITE_DATA = {
     phone: "(513) 556-7616",
     headshot: "Dr. Justin.jpeg",
     bio: [
-      "Dr. Zhan’s research spans data science, artificial intelligence, blockchain technologies, biomedical informatics, information assurance, and social computing.",
-      "He has led or co-led research projects funded by the National Science Foundation, Department of Defense, and National Institutes of Health.",
+      "Dr. Justin Zhan is the Fred A. & Juliet Esselborn Geier Chair Professor and Head of the Department of Computer Science in the College of Engineering and Applied Science at the University of Cincinnati. His research spans data science, artificial intelligence, blockchain technologies, biomedical informatics, information assurance, and social computing.",
+      "He has published more than 250 articles in peer-reviewed journals and conferences, delivered over 30 keynote and invited talks, and served as PI or Co-PI on more than 60 funded projects from the National Science Foundation, Department of Defense, and National Institutes of Health.",
       "Dr. Zhan has served as steering chair of IEEE SocialCom, IEEE PASSAT, and IEEE BioMedCom, and as Editor-in-Chief of the International Journal of Privacy, Security and Integrity and the International Journal of Social Computing and Cyber-Physical Systems. He leads the <a href=\"https://cincysi.si\" class=\"text-uc-red hover:underline font-medium\" target=\"_blank\" rel=\"noopener\">CincySI (Super Intelligence) Lab</a> at the University of Cincinnati."
     ]
   },
@@ -275,7 +275,7 @@ window.SITE_DATA = {
   // -------------------------------------------------------------------
   stats: [
     { value: "250+", label: "Peer-reviewed publications" },
-    { value: "60+",  label: "Funded research projects" },
+    { value: "65+",  label: "Funded research projects" },
     { value: "30+",  label: "Keynote & invited talks" },
     { value: "30",   label: "Journals with editorial roles" }
   ],
