@@ -1,5 +1,5 @@
 /* =====================================================================
-   DR. JUSTIN ZHAN — CONTENT FILE
+   JUSTIN ZHAN — CONTENT FILE
    Edit ONLY this file to update any content on the site.
    Layout and styling live in the HTML pages and js/main.js.
 
@@ -33,9 +33,8 @@ window.SITE_DATA = {
   // PERSON
   // -------------------------------------------------------------------
   person: {
-    name: "Dr. Justin Zhan",
+    name: "Justin Zhan",
     title: "Professor and Department Head",
-    chair: "Fred A. & Juliet Esselborn Geier Chair Professor",
     department: "Department of Computer Science",
     college: "College of Engineering and Applied Science",
     university: "University of Cincinnati",
@@ -44,10 +43,10 @@ window.SITE_DATA = {
     phone: "(513) 556-7616",
     headshot: "Dr. Justin.jpeg",
     bio: [
-      "Dr. Justin Zhan leads the <a class=\"text-uc-red hover:underline font-medium\" href=\"https://cincysi.si/research.html\">CincySI (Super Intelligence) Lab</a> at the University of Cincinnati. His research spans data science, artificial intelligence, biomedical informatics, information assurance, blockchain technologies, and social computing.",
+      "Justin Zhan is the Fred A. &amp; Juliet Esselborn Geier Chair Professor and leads the <a class=\"text-uc-red hover:underline font-medium\" href=\"https://cincysi.si/research.html\">CincySI (Super Intelligence) Lab</a> at the University of Cincinnati. His research spans data science, artificial intelligence, biomedical informatics, information assurance, blockchain technologies, and social computing.",
       "A longstanding focus of his work is how organizations can analyze data jointly while keeping individual records confidential. His research on large networks examines how communities form and what patterns of social connections can reveal about a person’s identity.",
-      "In biomedical informatics, Dr. Zhan and his collaborators have modeled how cells communicate and evaluated graph neural networks for identifying potential biomarkers of glioblastoma. His recent work on AI agents examines when an agent should verify a tool’s output before acting on it.",
-      "Dr. Zhan has served as principal investigator or co-investigator on projects funded by the National Science Foundation, the Department of Defense, and the National Institutes of Health.",
+      "In biomedical informatics, Zhan and his collaborators have modeled how cells communicate and evaluated graph neural networks for identifying potential biomarkers of glioblastoma. His recent work on AI agents examines when an agent should verify a tool’s output before acting on it.",
+      "Zhan has served as principal investigator or co-investigator on projects funded by the National Science Foundation, the Department of Defense, and the National Institutes of Health.",
       "He has chaired the steering committees of IEEE SocialCom, IEEE PASSAT, and IEEE BioMedCom and served as editor-in-chief of the <em>International Journal of Privacy, Security and Integrity</em> and the <em>International Journal of Social Computing and Cyber-Physical Systems</em>."
     ]
   },
@@ -97,7 +96,7 @@ window.SITE_DATA = {
       date: "2024-07-15",
       tag: "Grant",
       title: "Experiential learning in artificial intelligence",
-      body: "Dr. Zhan leads a $1 million NSF project to expand opportunities for students to learn AI through hands-on experience.",
+      body: "Zhan leads a $1 million NSF project to expand opportunities for students to learn AI through hands-on experience.",
       link: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2346609"
     },
     {
@@ -111,7 +110,7 @@ window.SITE_DATA = {
       date: "2022-08-16",
       tag: "Service",
       title: "Department of Computer Science leadership",
-      body: "Dr. Zhan became head of the newly established Department of Computer Science at the University of Cincinnati.",
+      body: "Zhan became head of the newly established Department of Computer Science at the University of Cincinnati.",
       link: "https://www.uc.edu/news/articles/2022/07/uc-announces-new-head-of-department-of-computer-science.html"
     }
   ],
