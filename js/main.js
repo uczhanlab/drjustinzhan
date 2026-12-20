@@ -117,7 +117,7 @@
         <div class="text-sm sm:text-base leading-relaxed text-uc-charcoal/90">
           <p>${intro}</p>
           <div id="bio-more" ${window.matchMedia('(max-width: 767px)').matches ? 'inert' : ''}>
-            <div class="bio-body space-y-4">${more.map(par => `<p>${par}</p>`).join('')}</div>
+            <div class="bio-body space-y-3.5">${more.map(par => `<p>${par}</p>`).join('')}</div>
           </div>
           <button type="button" id="bio-toggle" aria-controls="bio-more" aria-expanded="false">
             <span>Learn more</span>
@@ -228,23 +228,26 @@
       return `
         ${current.length ? `
           <h3 class="text-base font-semibold text-uc-red mb-3">Current Courses</h3>
-          <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 mb-8">${renderList(current)}</ul>` : ''}
+          <ul class="current-courses bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 mb-8">${renderList(current)}</ul>` : ''}
         ${past.length ? `
           <h3 class="text-base font-semibold text-uc-charcoal/80 mb-3">Previously Taught</h3>
-          <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6">${renderList(past)}</ul>` : ''}`;
+          <ul class="list-disc pl-5 space-y-2 text-uc-charcoal/90">
+            ${past.map(c => `<li>${esc(c.title)}</li>`).join('')}
+          </ul>` : ''}`;
     },
 
     grants() {
       if (!D.grants || !D.grants.length) return emptyState('Grant information coming soon.');
-      const renderGrants = items => items.map(g => `
-        <article class="bg-white rounded-xl ring-1 ring-black/5 p-5 sm:p-6">
-          <div class="flex-1 min-w-0">
-            <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(g.title)}</p>
-            <p class="mt-1 text-sm text-uc-charcoal/80">${esc(g.agency)} · ${esc(g.amount)}</p>
-            <p class="mt-1 text-sm text-uc-charcoal/80"><strong>${esc(g.role)}</strong> · ${esc(g.period)}</p>
-          </div>
-        </article>`).join('');
-      return `<div class="space-y-4">${renderGrants(D.grants)}</div>`;
+      return `
+        <ul class="bg-white rounded-xl ring-1 ring-black/5 shadow-sm px-5 sm:px-6 divide-y divide-uc-charcoal/10">
+          ${D.grants.map(g => `
+            <li class="grant-row">
+              <h2 class="font-serif font-semibold leading-snug">${esc(g.title)}</h2>
+              <p class="grant-role text-sm"><strong>${esc(g.role)}</strong> <span class="whitespace-nowrap">· ${esc(g.period)}</span></p>
+              <p class="grant-agency text-sm text-uc-charcoal/80">${esc(g.agency)}</p>
+              <p class="grant-amount text-sm font-medium">${esc(g.amount)}</p>
+            </li>`).join('')}
+        </ul>`;
     }
   };
 
