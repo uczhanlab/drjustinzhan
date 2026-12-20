@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dr. Justin Zhan · Professor and Department Head, University of Cincinnati</title>
-  <meta name="description" content="Academic website of Dr. Justin Zhan, Professor and Head of the Department of Computer Science, University of Cincinnati.">
+  <title>Justin Zhan · Professor and Department Head, University of Cincinnati</title>
+  <meta name="description" content="Academic website of Justin Zhan, Professor and Head of the Department of Computer Science, University of Cincinnati.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,6 +13,111 @@
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
     h1, h2, h3, h4, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+
+    .profile {
+      display: grid;
+      max-width: 1216px;
+      margin: auto;
+      grid-template-columns: clamp(250px, 23.5vw, 288px) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 28px 48px;
+      padding: 48px 32px;
+    }
+    .appointment h1 {
+      font-size: clamp(28px, 3.15vw, 38px);
+      line-height: 1.14;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    .appointment p { margin-top: 5px; color: #56565a; font-size: 15px; font-style: italic; line-height: 1.38; }
+    .portrait { grid-area: 1 / 1 / 3 / 2; padding-top: 8px; }
+    .contact {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px #0001, 0 0 0 1px #0000000c;
+    }
+    .contact img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 8%; }
+    .contact figcaption {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 16px;
+      font: 500 14px/1.5 Inter, sans-serif;
+      letter-spacing: -.2px;
+    }
+    .contact address {
+      grid-column: 1 / -1;
+      margin-top: 12px;
+      color: #515154;
+      font: 400 13px/1.55 Inter, sans-serif;
+      letter-spacing: normal;
+    }
+    @media (min-width: 768px) and (max-width: 1150px) {
+      .contact figcaption { padding-inline: 12px; font-size: 13px; }
+    }
+    .bio-body { padding-top: 14px; }
+    #bio-toggle { display: none; }
+    .recent {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: start;
+      align-items: center;
+      gap: 24px 12px;
+    }
+    .recent ul { grid-column: 1 / -1; }
+    .recent > a { grid-area: 1 / 2; }
+    @media (max-width: 767px) {
+      main .profile, main .home-content, main .stats-wrap { padding-inline: clamp(20px, 6.4vw, 32px); }
+      .profile { grid-template-columns: 1fr; grid-template-rows: auto; gap: 24px; padding-block: 24px 16px; }
+      .appointment h1 { font-size: clamp(24px, 7vw, 28px); }
+      .appointment p { font-size: 14px; }
+      .portrait { grid-area: auto; padding: 0; }
+      .contact { display: grid; grid-template-columns: clamp(90px, 27.5vw, 114px) 1fr; }
+      .contact img { height: 100%; min-height: 0; aspect-ratio: 4/5; object-position: center 10%; }
+      .contact figcaption { display: flex; flex-direction: column; padding: 12px; gap: 3px; justify-content: center; }
+      .contact address { margin-top: 5px; font-size: 12px; line-height: 1.45; }
+      #bio-more { display: grid; grid-template-rows: 1fr; }
+      #bio-more[inert] { grid-template-rows: 0fr; }
+      .bio-body { overflow: hidden; min-height: 0; padding: 0; }
+      .bio-body p:first-child { padding-top: 14px; }
+      #bio-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        margin-top: 4px;
+        color: #bd001c;
+        font-weight: 600;
+      }
+      #bio-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .recent { grid-template-columns: 1fr; gap: 0; }
+      .recent h2 { font-size: clamp(21px, 6.2vw, 24px); margin-bottom: 16px; }
+      .recent ul { border-radius: 12px 12px 0 0; }
+      .recent > a {
+        grid-area: auto;
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding-left: calc(1.25rem + 34px + 1rem);
+        background: white;
+        border-top: 1px solid #e4e4e5;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 1px 1px #0001, 0 0 0 1px #0000000c;
+      }
+      .recent li > span { width: 34px; }
+      .recent strong { white-space: nowrap; }
+    }
+    @media (max-width: 639px) {
+      .recent > a { padding-left: calc(1.25rem + 34px + .75rem); }
+    }
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+      #bio-more { transition: grid-template-rows 200ms ease; }
+      #bio-toggle svg { transition: transform 200ms ease; }
+    }
+    @media print {
+      #bio-more[inert] { display: block; }
+      #bio-toggle { display: none; }
+    }
   </style>
 </head>
 <body class="bg-uc-slate text-uc-charcoal antialiased min-h-screen flex flex-col">
@@ -22,47 +127,37 @@
   <main class="flex-1">
 
     <!-- ── Biography ── -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-10 md:py-20 grid gap-8 md:gap-10 md:grid-cols-[260px_1fr] md:items-start">
-      <div data-render="headshot"></div>
+    <section class="profile">
+      <div class="appointment" data-render="appointment"></div>
+      <div class="portrait" data-render="headshot"></div>
       <div data-render="bio"></div>
     </section>
 
     <!-- ── Impact stats banner ── -->
     <section class="bg-uc-charcoal py-10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="stats-wrap max-w-6xl mx-auto px-5 sm:px-8">
         <div data-render="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
-    <!-- ── News + Selected Publications (side-by-side on desktop) ── -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 grid gap-12 lg:grid-cols-2">
+    <!-- ── News + Recent Publications (side-by-side on desktop) ── -->
+    <section class="home-content max-w-6xl mx-auto px-5 sm:px-8 py-14 grid gap-12 lg:grid-cols-2">
 
       <!-- News feed -->
       <div>
         <div class="flex items-end justify-between gap-4 mb-6">
-          <h2 class="font-serif text-2xl font-bold">Latest News</h2>
+          <h2 class="font-serif text-2xl font-bold">Highlights</h2>
         </div>
         <div data-render="news" data-limit="4" class="space-y-0"></div>
       </div>
 
-      <!-- Selected publications -->
-      <div>
-        <div class="flex items-end justify-between gap-4 mb-6">
-          <h2 class="font-serif text-2xl font-bold">Selected Publications</h2>
-          <a href="publications.html" class="text-sm font-semibold text-uc-red hover:text-uc-deep whitespace-nowrap">All publications →</a>
-        </div>
-        <ul data-render="pub-preview" data-limit="5" class="divide-y divide-uc-charcoal/10 bg-white rounded-xl ring-1 ring-black/5 shadow-sm px-5"></ul>
+      <!-- Recent publications -->
+      <div class="recent">
+        <h2 class="font-serif text-2xl font-bold">Recent Publications</h2>
+        <ul data-render="pub-preview" data-limit="4" class="divide-y divide-uc-charcoal/10 bg-white rounded-xl ring-1 ring-black/5 shadow-sm px-5"></ul>
+        <a href="publications.html" class="text-sm font-semibold text-uc-red hover:text-uc-deep whitespace-nowrap">View publications →</a>
       </div>
 
-    </section>
-
-    <!-- ── Research interests preview ── -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-16 md:pb-24">
-      <div class="flex items-end justify-between gap-4 mb-8">
-        <h2 class="font-serif text-2xl md:text-3xl font-bold">Research Interests</h2>
-        <a href="research.html" class="text-sm font-semibold text-uc-red hover:text-uc-deep">Full overview →</a>
-      </div>
-      <div data-render="research-preview" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
   </main>
