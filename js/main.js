@@ -384,12 +384,10 @@
       return `
         <figure class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 overflow-hidden md:sticky md:top-24 max-w-xs mx-auto w-full">
           <div class="relative aspect-[4/5] bg-gradient-to-br from-uc-charcoal to-uc-deep">
-            <span class="absolute inset-0 flex items-center justify-center text-sm text-white/60">Headshot placeholder</span>
             <img src="${esc(p.headshot)}" alt="Portrait of ${esc(p.name)}"
-                 class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+                 class="absolute inset-0 h-full w-full object-cover" onerror="this.parentElement.hidden=true">
           </div>
           <figcaption class="p-5 text-sm space-y-1.5">
-            <p class="font-semibold text-uc-charcoal">${esc(p.name)}</p>
             <p class="text-uc-charcoal/70 text-xs leading-relaxed">${esc(p.office)}</p>
             <p><a class="text-uc-red hover:underline font-medium" href="mailto:${esc(p.email)}">${esc(p.email)}</a></p>
             <p class="text-uc-charcoal/70">${esc(p.phone)}</p>
@@ -429,7 +427,7 @@
             ${item.tag ? `<span class="rounded-full px-2.5 py-0.5 font-semibold text-[11px] ${tagColor(item.tag)}">${esc(item.tag)}</span>` : ''}
           </div>
           <h3 class="font-serif text-base font-semibold text-uc-charcoal leading-snug">
-            ${item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener" class="hover:text-uc-red transition">${esc(item.title)}</a>` : esc(item.title)}
+            ${item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener" class="underline decoration-uc-charcoal/30 underline-offset-2 hover:text-uc-red transition">${esc(item.title)}</a>` : esc(item.title)}
           </h3>
           <p class="mt-1 text-sm text-uc-charcoal/70 leading-relaxed">${esc(item.body)}</p>
         </article>`).join('');
@@ -443,11 +441,11 @@
         <li class="flex gap-3 sm:gap-4 py-4 border-b border-uc-charcoal/10 last:border-0">
           <span class="shrink-0 font-mono text-sm font-bold text-uc-red mt-0.5">${esc(String(p.year))}</span>
           <div class="min-w-0">
-            <p class="text-sm font-semibold text-uc-charcoal leading-snug">
-              ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" class="hover:text-uc-red transition">${esc(p.title)}</a>` : esc(p.title)}
+            <p class="text-base font-semibold text-uc-charcoal leading-snug">
+              ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" class="underline decoration-uc-charcoal/30 underline-offset-2 hover:text-uc-red transition">${esc(p.title)}</a>` : esc(p.title)}
             </p>
-            <p class="text-xs text-uc-charcoal/60 mt-0.5">${esc(p.authors)}</p>
-            <p class="text-xs text-uc-charcoal/50 italic mt-0.5">${esc(p.venue)}</p>
+            <p class="text-sm text-uc-charcoal/80 mt-1">${esc(p.authors).replace('Zhan J.', '<strong>Zhan J.</strong>')}</p>
+            <p class="text-sm text-uc-charcoal/75 italic mt-0.5">${esc(p.venue)}</p>
           </div>
         </li>`).join('');
     },
@@ -467,12 +465,11 @@
           <ul class="divide-y divide-uc-charcoal/8">
             ${byYear[year].map(p => `
               <li class="py-3 flex gap-3 items-baseline">
-                <span class="shrink-0 mt-0.5 text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 bg-uc-slate text-uc-charcoal/60 leading-none">${esc(p.type || 'Paper')}</span>
                 <div class="min-w-0">
-                  <p class="text-sm font-semibold text-uc-charcoal leading-snug">
-                    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" class="hover:text-uc-red transition">${esc(p.title)}</a>` : esc(p.title)}
+                  <p class="text-base font-semibold text-uc-charcoal leading-snug">
+                    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" class="underline decoration-uc-charcoal/30 underline-offset-2 hover:text-uc-red transition">${esc(p.title)}</a>` : esc(p.title)}
                   </p>
-                  <p class="text-xs text-uc-charcoal/60 mt-0.5 leading-snug">${esc(p.authors)} — <em>${esc(p.venue)}</em></p>
+                  <p class="text-sm text-uc-charcoal/80 mt-1 leading-snug">${esc(p.authors).replace('Zhan J.', '<strong>Zhan J.</strong>')} — <em>${esc(p.venue)}</em></p>
                 </div>
               </li>`).join('')}
           </ul>
@@ -504,15 +501,15 @@
       const past    = D.teaching.filter(c => c.term === 'Past');
       const renderList = items => items.map(c => `
         <li class="flex gap-3 sm:gap-4 py-3 border-b border-uc-slate last:border-0">
-          <span class="shrink-0 w-16 sm:w-20 text-xs font-mono font-semibold text-uc-red pt-0.5">${esc(c.code)}</span>
+          <span class="shrink-0 w-16 sm:w-20 text-xs font-mono font-semibold text-uc-red pt-0.5">${c.code === '—' ? '' : esc(c.code)}</span>
           <div class="flex-1 min-w-0">
             <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(c.title)}</p>
-            <p class="text-xs text-uc-charcoal/60 mt-0.5">${esc(c.level)}</p>
+            <p class="text-sm text-uc-charcoal/80 mt-1">${esc(c.level)}</p>
           </div>
         </li>`).join('');
       return `
         ${current.length ? `
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-uc-red mb-3">Current Courses</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-widest text-uc-red mb-3">Selected Courses</h3>
           <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 mb-8">${renderList(current)}</ul>` : ''}
         ${past.length ? `
           <h3 class="text-xs font-semibold uppercase tracking-widest text-uc-charcoal/50 mb-3">Previously Taught</h3>
@@ -521,30 +518,15 @@
 
     grants() {
       if (!D.grants || !D.grants.length) return emptyState('Grant information coming soon.');
-      const active    = D.grants.filter(g => g.status === 'Active');
-      const concluded = D.grants.filter(g => g.status === 'Concluded');
       const renderGrants = items => items.map(g => `
         <article class="bg-white rounded-xl ring-1 ring-black/5 p-4 sm:p-5 flex gap-3 sm:gap-4">
-          <div class="shrink-0 mt-0.5">
-            <span class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-              g.status === 'Active'
-                ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
-                : 'bg-slate-100 text-slate-500 ring-1 ring-slate-200'
-            }">${esc(g.status)}</span>
-          </div>
           <div class="flex-1 min-w-0">
             <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(g.title)}</p>
-            <p class="mt-1 text-sm text-uc-charcoal/70">${esc(g.agency)} · <span class="font-medium">${esc(g.amount)}</span></p>
-            <p class="mt-0.5 text-xs text-uc-charcoal/50">${esc(g.period)} · Role: ${esc(g.role)}</p>
+            <p class="mt-1 text-sm text-uc-charcoal/80">${esc(g.agency)} · ${esc(g.amount)}</p>
+            <p class="mt-1 text-sm text-uc-charcoal/80"><strong>${esc(g.role)}</strong> · ${esc(g.period)}</p>
           </div>
         </article>`).join('');
-      return `
-        ${active.length ? `
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-uc-red mb-4">Active Projects</h3>
-          <div class="space-y-4 mb-10">${renderGrants(active)}</div>` : ''}
-        ${concluded.length ? `
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-uc-charcoal/50 mb-4">Concluded Projects</h3>
-          <div class="space-y-4">${renderGrants(concluded)}</div>` : ''}`;
+      return `<div class="space-y-4">${renderGrants(D.grants)}</div>`;
     },
 
     awards() {
