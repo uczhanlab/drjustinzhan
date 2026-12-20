@@ -26,7 +26,7 @@
       font: 400 14px/1.4 Inter, sans-serif;
       color: #56565a;
     }
-    .course-level::before { content: "|"; padding: 0 8px; color: #96969a; }
+    .course-level::before { content: "·"; padding: 0 7px; color: #56565a; font-weight: 700; font-size: 1.1em; line-height: 0; }
     @media (max-width: 639px) {
       .course-row { display: block; }
       .course-code { display: block; margin-bottom: 4px; }
@@ -36,7 +36,7 @@
     }
     @media (max-width: 374px) {
       main .course-info h4 { font-size: 14px; letter-spacing: -.2px; }
-      main [data-render="teaching"] ul { padding-inline: 10px; }
+      main [data-render="teaching"] .current-courses { padding-inline: 10px; }
       .course-level::before { padding: 0 4px; }
     }
   </style>
