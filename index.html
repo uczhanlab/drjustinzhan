@@ -13,6 +13,61 @@
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
     h1, h2, h3, h4, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+
+    .profile {
+      display: grid;
+      max-width: 1216px;
+      margin: auto;
+      grid-template-columns: clamp(250px, 23.5vw, 300px) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 28px 40px;
+      padding: 48px 32px;
+    }
+    .appointment h1 {
+      font-size: clamp(28px, 3.15vw, 38px);
+      line-height: 1.14;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    .appointment p { margin-top: 5px; color: #56565a; font-size: 15px; font-style: italic; line-height: 1.38; }
+    .portrait { grid-area: 1 / 1 / 3 / 2; padding-top: 8px; }
+    .contact {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px #0001, 0 0 0 1px #0000000c;
+    }
+    .contact img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 8%; }
+    .contact figcaption {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 16px;
+      font: 500 14px/1.5 Inter, sans-serif;
+      letter-spacing: -.2px;
+    }
+    .contact address {
+      grid-column: 1 / -1;
+      margin-top: 12px;
+      color: #515154;
+      font: 400 13px/1.55 Inter, sans-serif;
+      letter-spacing: normal;
+    }
+    @media (min-width: 768px) and (max-width: 1150px) {
+      .contact figcaption { padding-inline: 12px; font-size: 13px; }
+    }
+    @media (max-width: 767px) {
+      .profile { grid-template-columns: 1fr; grid-template-rows: auto; gap: 18px; padding: 24px 16px 28px; }
+      .appointment h1 { font-size: clamp(24px, 7vw, 28px); }
+      .appointment p { font-size: 14px; }
+      .portrait { grid-area: auto; padding: 0; }
+      .contact { max-width: 360px; margin: auto; }
+      .contact img { aspect-ratio: 1.04; object-position: 50% 6%; }
+      .contact figcaption { padding-inline: 18px; }
+      .contact address { margin-top: 8px; }
+    }
+    @media (max-width: 355px) {
+      .contact figcaption { font-size: 12px; }
+    }
   </style>
 </head>
 <body class="bg-uc-slate text-uc-charcoal antialiased min-h-screen flex flex-col">
@@ -22,8 +77,9 @@
   <main class="flex-1">
 
     <!-- ── Biography ── -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-10 md:py-20 grid gap-8 md:gap-10 md:grid-cols-[260px_1fr] md:items-start">
-      <div data-render="headshot"></div>
+    <section class="profile">
+      <div class="appointment" data-render="appointment"></div>
+      <div class="portrait" data-render="headshot"></div>
       <div data-render="bio"></div>
     </section>
 
