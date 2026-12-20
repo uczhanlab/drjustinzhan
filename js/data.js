@@ -308,20 +308,6 @@ window.SITE_DATA = {
       amount: "$129,285",
       period: "10/2020 – 09/2022",
       role: "UA PI"
-    },
-    {
-      title: "A Novel Artificial Intelligence Approach for Newborn Brain Development",
-      agency: "Arkansas Research Alliance",
-      amount: "$75,000",
-      period: "02/2021 – 12/2022",
-      role: "UA PI"
-    },
-    {
-      title: "Using AI and Natural Language Processing for Mental Health Children's Data Analysis",
-      agency: "Cincinnati Children's Hospital Medical Center",
-      amount: "$86,531",
-      period: "10/2023 – 09/2024",
-      role: "PI"
     }
   ],
 
