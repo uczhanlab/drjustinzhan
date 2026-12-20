@@ -180,7 +180,7 @@
       }, {});
       return Object.keys(byYear).sort((a, b) => b - a).map(year => `
         <section class="grid md:grid-cols-[64px_1fr] gap-x-6 gap-y-2">
-          <div class="pl-1 relative -top-0.5">
+          <div class="md:pl-1 relative -top-0.5">
             <span class="inline-block font-mono text-sm font-bold text-uc-red md:sticky md:top-24">${year}</span>
           </div>
           <ul class="divide-y divide-uc-charcoal/8">
