@@ -43,7 +43,7 @@ window.SITE_DATA = {
     phone: "(513) 556-7616",
     headshot: "justin-zhan.svg",
     bio: [
-      "Justin Zhan is the Fred A. &amp; Juliet Esselborn Geier Chair Professor and leads the <a class=\"text-uc-red hover:underline font-medium\" href=\"https://cincysi.si/research.html\">CincySI (Super Intelligence)&nbsp;Lab</a> at the University of Cincinnati. His research spans data science, artificial intelligence, biomedical informatics, information assurance, blockchain technologies, and social computing.",
+      "Justin Zhan is the Fred A. &amp; Juliet Esselborn Geier Chair Professor in the Department of Computer Science and leads the <a class=\"text-uc-red hover:underline font-medium\" href=\"https://cincysi.si/research.html\">CincySI (Super Intelligence)&nbsp;Lab</a> at the University of Cincinnati. His research spans data science, artificial intelligence, biomedical informatics, information assurance, blockchain technologies, and social computing.",
       "A longstanding focus of his work is how organizations can analyze data jointly while keeping individual records confidential. His research on large networks examines how communities form and what patterns of social connections can reveal about a person’s identity.",
       "In biomedical informatics, Zhan and his collaborators have modeled how cells communicate and evaluated graph neural networks for identifying potential biomarkers of glioblastoma. His recent work on AI agents examines when an agent should verify a tool’s output before acting on it.",
       "NSF, NIH, and the Department of Defense have supported Zhan’s research. He was a Faculty Fellow at the Air Force Research Laboratory and a Faculty Research Fellow in Bioinformatics at the FDA’s National Center for Toxicological Research.",
@@ -143,6 +143,14 @@ window.SITE_DATA = {
       venue: "Neurocomputing, 685:133605",
       link: "https://doi.org/10.1016/j.neucom.2026.133605",
       type: "Journal"
+    },
+    {
+      year: 2026,
+      title: "Privacy-Preserving Heterogeneous Multi-LLM Federated Inference for Cognitive Diagnosis",
+      authors: "Boyapati Y.M., Yu C., Jiang T., Zhan J.",
+      venue: "Findings of the Association for Computational Linguistics: EMNLP 2026, 27913–27928",
+      link: "https://aclanthology.org/2026.findings-emnlp.1318/",
+      type: "Conference"
     },
     {
       year: 2022,
