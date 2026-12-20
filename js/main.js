@@ -93,8 +93,11 @@
 
     appointment() {
       const p = D.person;
+      const roles = p.title.split(/ and (?=Head of the Department of )/);
       return `
-        <h1 class="font-serif font-bold">${esc(p.title)}</h1>
+        <h1 class="font-serif font-bold" style="font-size:clamp(1.3125rem, 3.2vw - 0.625rem, 1.75rem); line-height:1.22">
+          ${roles.map(role => `<span style="display:block">${esc(role)}</span>`).join('\n')}
+        </h1>
         <p>${esc(p.college)}<br>${esc(p.university)}</p>`;
     },
 
