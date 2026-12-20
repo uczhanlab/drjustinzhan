@@ -264,8 +264,8 @@ window.SITE_DATA = {
     phone: "(513) 556-7616",
     headshot: "Dr. Justin.jpeg",
     bio: [
-      "Dr. Justin Zhan is the Fred A. & Juliet Esselborn Geier Chair Professor and Head of the Department of Computer Science in the College of Engineering and Applied Science at the University of Cincinnati. His research spans data science, artificial intelligence, blockchain technologies, biomedical informatics, information assurance, and social computing.",
-      "He has published more than 250 articles in peer-reviewed journals and conferences, delivered over 30 keynote and invited talks, and served as PI or Co-PI on more than 60 funded projects from the National Science Foundation, Department of Defense, and National Institutes of Health.",
+      "Dr. Zhan’s research spans data science, artificial intelligence, blockchain technologies, biomedical informatics, information assurance, and social computing.",
+      "He has led or co-led research projects funded by the National Science Foundation, Department of Defense, and National Institutes of Health.",
       "Dr. Zhan has served as steering chair of IEEE SocialCom, IEEE PASSAT, and IEEE BioMedCom, and as Editor-in-Chief of the International Journal of Privacy, Security and Integrity and the International Journal of Social Computing and Cyber-Physical Systems. He leads the <a href=\"https://cincysi.si\" class=\"text-uc-red hover:underline font-medium\" target=\"_blank\" rel=\"noopener\">CincySI (Super Intelligence) Lab</a> at the University of Cincinnati."
     ]
   },
@@ -277,7 +277,7 @@ window.SITE_DATA = {
     { value: "250+", label: "Peer-reviewed publications" },
     { value: "60+",  label: "Funded research projects" },
     { value: "30+",  label: "Keynote & invited talks" },
-    { value: "30",   label: "Journals served" }
+    { value: "30",   label: "Journals with editorial roles" }
   ],
 
   // -------------------------------------------------------------------
@@ -298,7 +298,7 @@ window.SITE_DATA = {
     { label: "Research",     href: "research.html" },
     { label: "Publications", href: "publications.html" },
     { label: "Teaching",     href: "teaching.html" },
-    { label: "Grants",       href: "grants.html" }
+    { label: "Grants & Honors",       href: "grants.html" }
   ],
 
   // -------------------------------------------------------------------
@@ -306,25 +306,32 @@ window.SITE_DATA = {
   // -------------------------------------------------------------------
   news: [
     {
-      date: "2026-10-01",
-      tag: "Grant",
-      title: "NSF Award: Experiential Learning Pathway in AI ($1M)",
-      body: "Dr. Zhan has been named PI on a new National Science Foundation award establishing an experiential learning pathway in artificial intelligence.",
-      link: ""
+      date: "2026-11-20",
+      tag: "Publication",
+      title: "Graph neural networks for glioblastoma biomarker discovery",
+      body: "Samarth Khandelwal, Justin Zhan, and Nicholas Jarvis compared graph neural networks for identifying potential biomarkers in glioblastoma.",
+      link: "https://doi.org/10.3389/fbinf.2026.1998586"
     },
     {
-      date: "2026-08-15",
+      date: "2024-07-15",
+      tag: "Grant",
+      title: "Experiential learning in artificial intelligence",
+      body: "Dr. Zhan leads a $1 million NSF project to expand opportunities for students to learn AI through hands-on experience.",
+      link: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2346609"
+    },
+    {
+      date: "2023-10-01",
+      tag: "Grant",
+      title: "Southwest Ohio Scholars",
+      body: "This $2.46 million NSF S-STEM project focuses on academic belonging for computer science students and their families.",
+      link: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2322109"
+    },
+    {
+      date: "2022-08-16",
       tag: "Service",
-      title: "Appointed Department Head, Computer Science at UC",
-      body: "Dr. Zhan has been appointed Head of the Department of Computer Science, College of Engineering and Applied Science.",
-      link: ""
-    },
-    {
-      date: "2026-06-10",
-      tag: "Grant",
-      title: "NSF S-STEM Award: Southwest Ohio Scholars ($2.46M)",
-      body: "A multi-investigator NSF S-STEM grant focused on redefining academic belonging for computer science students and families.",
-      link: ""
+      title: "Department of Computer Science leadership",
+      body: "Dr. Zhan became head of the newly established Department of Computer Science at the University of Cincinnati.",
+      link: "https://www.uc.edu/news/articles/2022/07/uc-announces-new-head-of-department-of-computer-science.html"
     }
   ],
 
@@ -333,10 +340,34 @@ window.SITE_DATA = {
   // -------------------------------------------------------------------
   publications: [
     {
+      year: 2026,
+      title: "Benchmarking Relational Graph Convolutional Networks for Glioblastoma Biomarker Discovery via ceRNA and Copy Number Variation Analysis",
+      authors: "Khandelwal S., Zhan J., Jarvis N.",
+      venue: "Frontiers in Bioinformatics, 6:1998586",
+      link: "https://doi.org/10.3389/fbinf.2026.1998586",
+      type: "Journal"
+    },
+    {
+      year: 2026,
+      title: "Verify What Matters: Budgeted Verification for Tool-Using Agents under Counterfactual Downstream Harm",
+      authors: "Tang Y., Zhan J.",
+      venue: "Transactions on Machine Learning Research",
+      link: "",
+      type: "Journal"
+    },
+    {
+      year: 2026,
+      title: "Distribution-enhanced knowledge distillation",
+      authors: "Kinateder C., Anjum U., Zhan J.",
+      venue: "Neurocomputing, 685:133605",
+      link: "https://doi.org/10.1016/j.neucom.2026.133605",
+      type: "Journal"
+    },
+    {
       year: 2022,
-      title: "Classification of Twitter Vaping Discourse Using BERTTweet: Comparative Deep Learning Study",
+      title: "Classification of Twitter Vaping Discourse Using BERTweet: Comparative Deep Learning Study",
       authors: "Baker W., Colditz J.B., Dobbs P.D., Mai H., Visweswaran S., Zhan J., Primack B.A.",
-      venue: "Journal of Medical Internet Research Medical Informatics, 10(7):e33678",
+      venue: "JMIR Medical Informatics, 10(7):e33678",
       link: "https://medinform.jmir.org/2022/7/e33678",
       type: "Journal"
     },
@@ -345,7 +376,7 @@ window.SITE_DATA = {
       title: "Modeling Cell Communication with Time-Dependent Signaling Hypergraphs",
       authors: "Schwob M., Zhan J., Dempsey A.",
       venue: "IEEE/ACM Transactions on Computational Biology and Bioinformatics, 18(3):1151–1163",
-      link: "",
+      link: "https://doi.org/10.1109/TCBB.2019.2937033",
       type: "Journal"
     },
     {
@@ -353,7 +384,7 @@ window.SITE_DATA = {
       title: "MitoCellPhe Reveals Mitochondrial Morphologies in Single Fibroblasts and Clustered Stem Cells",
       authors: "Bakare A., Meshrkey F., Lowe B., Molder C., Rao R., Zhan J., Iyer S.",
       venue: "American Journal of Physiology Cell Physiology, 321:C735–C748",
-      link: "",
+      link: "https://doi.org/10.1152/ajpcell.00231.2021",
       type: "Journal"
     },
     {
@@ -393,12 +424,12 @@ window.SITE_DATA = {
   researchAreas: [
     {
       title: "Data Science",
-      description: "Methods for extracting knowledge from large, heterogeneous datasets, with a focus on scalable analytics and social and network data.",
+      description: "Developing methods to analyze large networks, including algorithms that identify communities in social data.",
       keywords: ["Big data", "Network analysis", "Analytics"]
     },
     {
       title: "Artificial Intelligence",
-      description: "Machine learning and deep learning systems, including AI for experiential learning and the evaluation of trustworthy AI in industrial settings.",
+      description: "Studying how to transfer knowledge between models and when AI agents should verify the results of tool calls.",
       keywords: ["Machine learning", "Deep learning", "Trustworthy AI"]
     },
     {
@@ -408,17 +439,17 @@ window.SITE_DATA = {
     },
     {
       title: "Biomedical Informatics",
-      description: "Computational methods for health data, including biomedical knowledge graphs and analytics frameworks for clinical research.",
+      description: "Using knowledge graphs and deep learning to study cancer biomarkers, analyze wound images, and model cell signaling.",
       keywords: ["Knowledge graphs", "Health analytics", "Clinical data"]
     },
     {
-      title: "Cyber Security & Information Assurance",
-      description: "Privacy, security, and risk for information systems, including mental health and behavioral prediction research.",
+      title: "Cybersecurity & Information Assurance",
+      description: "Developing privacy-preserving methods for data mining and studying how to protect sensitive information.",
       keywords: ["Information assurance", "Privacy", "Risk and trust"]
     },
     {
       title: "Social Computing",
-      description: "Modeling of social behavior, online communities, and the interaction between people and computational systems.",
+      description: "Studying how people discuss health topics online, including how language models classify conversations about vaping.",
       keywords: ["Social networks", "Community detection", "Online behavior"]
     }
   ],
@@ -447,105 +478,92 @@ window.SITE_DATA = {
       title: "Establishing an Experiential Learning Pathway in Artificial Intelligence",
       agency: "National Science Foundation",
       amount: "$1,000,000",
-      period: "07/2024 – 06/2028",
-      role: "PI",
-      status: "Active"
+      period: "07/2024 – 06/2027",
+      role: "PI"
     },
     {
       title: "Redefining Academic Belonging for Computer Science Students and Families",
       agency: "National Science Foundation",
       amount: "$2,462,801",
       period: "10/2023 – 09/2029",
-      role: "PI",
-      status: "Active"
+      role: "PI"
     },
     {
       title: "The Water-Energy Nexus Open Knowledge Network",
       agency: "National Science Foundation",
       amount: "$1,472,016",
-      period: "10/2023 – 09/2027",
-      role: "Co-PI",
-      status: "Active"
+      period: "10/2023 – 09/2026",
+      role: "Co-PI"
     },
     {
       title: "Automated Mental Health to Predict Inward and Outward Destructive Behaviors along with Mental Health Role",
       agency: "Department of Defense",
       amount: "$1,999,998",
       period: "04/2023 – 03/2027",
-      role: "Co-PI",
-      status: "Active"
+      role: "Co-PI"
     },
     {
       title: "Using AI and Natural Language Processing for Mental Health Children's Data Analysis",
       agency: "Cincinnati Children's Hospital Medical Center",
       amount: "$88,000",
       period: "10/2023 – 09/2025",
-      role: "PI",
-      status: "Active"
+      role: "PI"
     },
     {
       title: "Develop a Biomedical Knowledge Graph of Nature's Language",
       agency: "National Institutes of Health / CCHMC",
       amount: "$346,148",
       period: "07/2024 – 06/2029",
-      role: "UC PI",
-      status: "Active"
+      role: "UC PI"
     },
     {
       title: "Non-invasive Automated Wound Analysis via Deep Learning Neural Networks",
       agency: "National Institutes of Health",
       amount: "$1,600,000",
       period: "09/2021 – 08/2026",
-      role: "Co-I",
-      status: "Active"
+      role: "Co-I"
     },
     {
       title: "Arkansas Integrative Metabolic Research Center",
       agency: "National Institutes of Health",
       amount: "$11,182,832",
       period: "04/2021 – 03/2026",
-      role: "PI, Data Science Core",
-      status: "Active"
+      role: "PI, Data Science Core"
     },
     {
       title: "A Novel Machine Learning Approach for Multimodal Sensing and Multilevel Fusion Data Analytics",
       agency: "Department of Defense",
       amount: "$1,250,000",
       period: "09/2020 – 01/2024",
-      role: "PI",
-      status: "Concluded"
+      role: "PI"
     },
     {
       title: "Cloud-based Artificial Intelligence Learning Modules for Biomedical Research",
       agency: "National Institutes of Health",
       amount: "$140,135",
       period: "05/2022 – 04/2023",
-      role: "UA PI",
-      status: "Concluded"
+      role: "UA PI"
     },
     {
       title: "A Novel Artificial Intelligence Approach for Maternal Health and Lifestyle during Pregnancy and Newborn Brain Development",
       agency: "National Institutes of Health",
       amount: "$129,285",
       period: "10/2020 – 09/2022",
-      role: "UA PI",
-      status: "Concluded"
+      role: "UA PI"
     },
     {
       title: "A Novel Artificial Intelligence Approach for Newborn Brain Development",
       agency: "Arkansas Research Alliance",
       amount: "$75,000",
       period: "02/2021 – 12/2022",
-      role: "UA PI",
-      status: "Concluded"
+      role: "UA PI"
     },
     {
       title: "Using AI and Natural Language Processing for Mental Health Children's Data Analysis",
       agency: "Cincinnati Children's Hospital Medical Center",
       amount: "$86,531",
       period: "10/2023 – 09/2024",
-      role: "PI",
-      status: "Concluded"
+      role: "PI"
     }
   ],
 
@@ -560,6 +578,6 @@ window.SITE_DATA = {
     { year: "2019", title: "Faculty Fellow",                                 body: "Air Force Research Laboratory" },
     { year: "2018", title: "United States Army Mentorship Award",           body: "Research & Engineering Apprenticeship Program" },
     { year: "2018", title: "Faculty Fellow",                                 body: "Air Force Research Laboratory" },
-    { year: "2017", title: "Congressional Recognition Award",               body: "US Congresswoman Jack Rosen, Third District, Nevada" }
+    { year: "2017", title: "Congressional Recognition Award",               body: "US Congresswoman Jacky Rosen, Third District, Nevada" }
   ]
 };
