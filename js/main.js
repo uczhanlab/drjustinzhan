@@ -29,14 +29,14 @@
     const navLinks = D.nav.map(item => {
       const active = item.href === currentPage;
       const cls = active
-        ? 'text-white border-b-2 border-uc-red pb-1'
-        : 'text-white/75 hover:text-white pb-1 border-b-2 border-transparent transition';
+        ? 'text-white border-b-2 border-uc-red pt-1.5 pb-1'
+        : 'text-white/75 hover:text-white pt-1.5 pb-1 border-b-2 border-transparent transition';
       return `<a href="${esc(item.href)}" class="${cls}" ${active ? 'aria-current="page"' : ''}>${esc(item.label)}</a>`;
     }).join('');
 
     el.innerHTML = `
       <header class="bg-uc-charcoal text-white">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3 flex items-center justify-between gap-4 flex-wrap">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3 grid grid-cols-[1fr_auto] items-center gap-y-2 lg:flex lg:gap-6">
           <a href="index.html" class="flex items-center gap-3 leading-tight shrink-0">
             <img src="${esc(D.person.headshot)}" alt=""
                 class="h-9 w-9 rounded-full object-cover ring-2 ring-white/20 shrink-0"
@@ -46,13 +46,13 @@
               <span class="text-[10px] sm:text-xs tracking-wide uppercase text-white/65">${esc(D.person.university)}</span>
             </span>
           </a>
-          <nav class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2 text-sm font-medium items-center" aria-label="Primary">
+          <nav class="col-span-2 row-start-2 flex flex-wrap justify-between sm:justify-start sm:gap-x-6 lg:ml-auto gap-y-2 text-[13px] min-[375px]:text-sm font-medium items-center" aria-label="Primary">
             ${navLinks}
-            <a href="https://cincysi.si" target="_blank" rel="noopener"
-               class="rounded-lg bg-uc-red px-3 sm:px-4 py-1.5 text-sm font-semibold text-white hover:bg-uc-deep transition-colors whitespace-nowrap">
-              CincySI Lab ↗
-            </a>
           </nav>
+          <a href="https://cincysi.si" target="_blank" rel="noopener"
+             class="row-start-1 col-start-2 inline-flex items-center justify-center gap-1 rounded-lg bg-uc-red px-2.5 sm:px-4 h-8 text-[13px] min-[375px]:text-sm leading-none font-semibold text-white hover:bg-uc-deep transition-colors whitespace-nowrap">
+            CincySI Lab <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <div class="h-1 bg-uc-red"></div>
       </header>`;
