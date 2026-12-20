@@ -61,7 +61,7 @@
         : 'target="_blank" rel="noopener noreferrer"';
       return `
         <a href="${todo ? '#' : esc(cfg.url)}" ${attrs}
-           class="group flex items-center gap-3 rounded-lg px-3 py-2 text-white/85 hover:bg-white/10 hover:text-white transition">
+           class="group flex flex-row-reverse md:flex-row items-center gap-3 rounded-lg md:px-3 py-2 text-white/85 hover:bg-white/10 hover:text-white transition">
           <span class="text-uc-red group-hover:text-white">${ICONS[key] || ''}</span>
           <span class="text-sm">${esc(cfg.label)}</span>
         </a>`;
@@ -69,19 +69,19 @@
 
     el.innerHTML = `
       <footer class="bg-uc-charcoal text-white mt-auto">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 grid gap-8 md:grid-cols-2">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8 py-10 grid gap-12 md:gap-8 md:grid-cols-2">
           <div>
             <p class="font-serif text-lg font-semibold">${esc(D.person.name)}</p>
             <p class="mt-2 text-sm text-white/70">${esc(D.person.department)}<br>${esc(D.person.college)}<br>${esc(D.person.university)}</p>
             <p class="mt-3 text-sm"><a class="text-white/85 hover:text-white underline underline-offset-4" href="mailto:${esc(D.person.email)}">${esc(D.person.email)}</a></p>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-white/60 mb-3">Elsewhere online</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">${linkItems}</div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-white/60 text-right md:text-left mb-1 md:mb-3">Elsewhere online</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-1">${linkItems}</div>
           </div>
         </div>
         <div class="border-t border-white/10">
-          <p class="max-w-6xl mx-auto px-5 sm:px-8 py-4 text-xs text-white/60">
+          <p class="max-w-6xl mx-auto px-6 sm:px-8 py-4 text-xs text-white/60">
             © ${new Date().getFullYear()} ${esc(D.person.name)}. All rights reserved.
           </p>
         </div>
@@ -112,9 +112,19 @@
     },
 
     bio() {
+      const [intro, ...more] = D.person.bio;
       return `
-        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-uc-charcoal/90">
-          ${D.person.bio.map(par => `<p>${par}</p>`).join('')}
+        <div class="text-sm sm:text-base leading-relaxed text-uc-charcoal/90">
+          <p>${intro}</p>
+          <div id="bio-more" ${window.matchMedia('(max-width: 767px)').matches ? 'inert' : ''}>
+            <div class="bio-body space-y-4">${more.map(par => `<p>${par}</p>`).join('')}</div>
+          </div>
+          <button type="button" id="bio-toggle" aria-controls="bio-more" aria-expanded="false">
+            <span>Learn more</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </button>
         </div>`;
     },
 
@@ -208,11 +218,11 @@
       const current = D.teaching.filter(c => c.term === 'Current');
       const past    = D.teaching.filter(c => c.term === 'Past');
       const renderList = items => items.map(c => `
-        <li class="flex gap-3 sm:gap-4 py-3 border-b border-uc-slate last:border-0">
-          <span class="shrink-0 w-16 sm:w-20 text-xs font-mono font-semibold text-uc-red pt-0.5" ${c.code === '—' ? 'hidden' : ''}>${c.code === '—' ? '' : esc(c.code)}</span>
-          <div class="flex-1 min-w-0">
-            <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(c.title)}</p>
-            <p class="text-sm text-uc-charcoal/80 mt-1">${esc(c.level)}</p>
+        <li class="course-row py-4 border-b border-uc-slate last:border-0">
+          ${c.code ? `<span class="course-code text-xs font-mono font-semibold text-uc-red pt-0.5">${esc(c.code)}</span>` : ''}
+          <div class="course-info">
+            <h4 class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(c.title)}<span class="course-level">${esc(c.level)}</span></h4>
+            <p class="text-sm leading-relaxed text-uc-charcoal/80 mt-0.5">${esc(c.description)}</p>
           </div>
         </li>`).join('');
       return `
@@ -238,6 +248,29 @@
     }
   };
 
+  function setupBioToggle() {
+    const button = document.getElementById('bio-toggle');
+    if (!button) return;
+    const panel = document.getElementById('bio-more');
+    const mobile = window.matchMedia('(max-width: 767px)');
+    let expanded = false;
+    const update = () => {
+      const visible = expanded || !mobile.matches;
+      panel.inert = !visible;
+      button.setAttribute('aria-expanded', String(visible));
+      button.querySelector('span').textContent = visible ? 'Show less' : 'Learn more';
+    };
+    button.addEventListener('click', () => {
+      if (expanded && panel.getBoundingClientRect().top < 0) {
+        panel.previousElementSibling.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      expanded = !expanded;
+      update();
+    });
+    mobile.addEventListener('change', update);
+    update();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     renderHeader();
     renderFooter();
@@ -246,5 +279,6 @@
       if (fn) el.innerHTML = fn(el);
       else console.warn('Unknown data-render key:', el.dataset.render);
     });
+    setupBioToggle();
   });
 })();
