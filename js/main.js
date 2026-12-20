@@ -231,7 +231,7 @@
           <ul class="current-courses bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 mb-8">${renderList(current)}</ul>` : ''}
         ${past.length ? `
           <h3 class="text-base font-semibold text-uc-charcoal/80 mb-3 pl-1">Previously Taught</h3>
-          <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 divide-y divide-uc-slate">
+          <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 divide-y divide-uc-slate md:max-w-[36rem]">
             ${past.map(c => `<li class="py-3 font-serif font-semibold text-uc-charcoal leading-snug">${esc(c.title)}<span class="course-level">${esc(c.level)}</span></li>`).join('')}
           </ul>` : ''}`;
     },
