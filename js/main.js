@@ -180,7 +180,7 @@
       }, {});
       return Object.keys(byYear).sort((a, b) => b - a).map(year => `
         <section class="grid md:grid-cols-[64px_1fr] gap-x-6 gap-y-2">
-          <div class="pl-1">
+          <div class="pl-1 relative -top-0.5">
             <span class="inline-block font-mono text-sm font-bold text-uc-red md:sticky md:top-24">${year}</span>
           </div>
           <ul class="divide-y divide-uc-charcoal/8">
@@ -230,9 +230,9 @@
           
           <ul class="current-courses bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 mb-8">${renderList(current)}</ul>` : ''}
         ${past.length ? `
-          <h3 class="text-base font-semibold text-uc-charcoal/80 mb-3">Previously Taught</h3>
-          <ul class="list-disc pl-5 space-y-2 text-uc-charcoal/90">
-            ${past.map(c => `<li>${esc(c.title)}</li>`).join('')}
+          <h3 class="text-base font-semibold text-uc-charcoal/80 mb-3 pl-1">Previously Taught</h3>
+          <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 divide-y divide-uc-slate">
+            ${past.map(c => `<li class="py-3 font-serif font-semibold text-uc-charcoal leading-snug">${esc(c.title)}<span class="course-level">${esc(c.level)}</span></li>`).join('')}
           </ul>` : ''}`;
     },
 
