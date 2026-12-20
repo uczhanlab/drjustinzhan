@@ -409,9 +409,9 @@
     stats() {
       if (!D.stats || !D.stats.length) return '';
       return D.stats.map(s => `
-        <div class="text-center bg-white rounded-xl p-4 sm:p-5 shadow-sm ring-1 ring-black/5">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-uc-red">${esc(s.value)}</p>
-          <p class="mt-1 text-xs font-medium text-uc-charcoal/70 uppercase tracking-wide">${esc(s.label)}</p>
+        <div class="relative text-center px-2 sm:px-4 py-2 before:absolute before:inset-y-1 before:-left-2 before:w-px before:bg-white/25 odd:before:hidden md:[&:nth-child(3)]:before:block">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-white">${esc(s.value)}</p>
+          <p class="mt-1 text-xs font-medium text-white/80 uppercase tracking-wide">${esc(s.label)}</p>
         </div>`).join('');
     },
 
@@ -492,8 +492,8 @@
         </li>`).join('');
     },
 
-    'research-preview'() { return areaCards(D.researchAreas, false); },
-    research()           { return areaCards(D.researchAreas, true); },
+    'research-preview'() { return areaCards(D.researchAreas); },
+    research()           { return areaCards(D.researchAreas); },
 
     teaching() {
       if (!D.teaching || !D.teaching.length) return emptyState('Courses coming soon.');
@@ -519,22 +519,22 @@
     grants() {
       if (!D.grants || !D.grants.length) return emptyState('Grant information coming soon.');
       const renderGrants = items => items.map(g => `
-        <article class="bg-white rounded-xl ring-1 ring-black/5 p-4 sm:p-5 flex gap-3 sm:gap-4">
+        <article class="py-5 first:pt-0 last:pb-0 flex gap-3 sm:gap-4">
           <div class="flex-1 min-w-0">
             <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(g.title)}</p>
             <p class="mt-1 text-sm text-uc-charcoal/80">${esc(g.agency)} · ${esc(g.amount)}</p>
             <p class="mt-1 text-sm text-uc-charcoal/80"><strong>${esc(g.role)}</strong> · ${esc(g.period)}</p>
           </div>
         </article>`).join('');
-      return `<div class="space-y-4">${renderGrants(D.grants)}</div>`;
+      return `<div class="divide-y divide-uc-charcoal/15">${renderGrants(D.grants)}</div>`;
     },
 
     awards() {
       if (!D.awards || !D.awards.length) return emptyState('Awards coming soon.');
       return `
-        <ol class="space-y-4">
+        <ol class="divide-y divide-uc-charcoal/15">
           ${D.awards.map(a => `
-            <li class="flex gap-3 sm:gap-4 bg-white rounded-xl ring-1 ring-black/5 p-4 sm:p-5">
+            <li class="flex gap-3 sm:gap-4 py-5 first:pt-0 last:pb-0">
               <span class="shrink-0 w-10 text-sm font-bold text-uc-red tabular-nums pt-0.5">${esc(a.year)}</span>
               <div class="min-w-0">
                 <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(a.title)}</p>
@@ -545,16 +545,12 @@
     }
   };
 
-  function areaCards(items, detailed) {
+  function areaCards(items) {
     if (!items || !items.length) return emptyState('Research areas coming soon.');
     return items.map(a => `
-      <article class="bg-white rounded-xl p-5 sm:p-6 shadow-sm ring-1 ring-black/5 border-t-4 border-uc-red">
+      <article class="border-t border-uc-charcoal/20 pt-5 pb-3">
         <h3 class="font-serif text-lg sm:text-xl font-semibold text-uc-charcoal">${esc(a.title)}</h3>
         <p class="mt-3 text-sm leading-relaxed text-uc-charcoal/80">${esc(a.description)}</p>
-        ${detailed && a.keywords ? `
-          <ul class="mt-4 flex flex-wrap gap-2">
-            ${a.keywords.map(k => `<li class="rounded-full bg-uc-slate px-3 py-1 text-xs font-medium">${esc(k)}</li>`).join('')}
-          </ul>` : ''}
       </article>`).join('');
   }
 
