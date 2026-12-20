@@ -34,21 +34,22 @@ window.SITE_DATA = {
   // -------------------------------------------------------------------
   person: {
     name: "Justin Zhan",
-    title: "Professor and Department Head",
+    title: "Professor and Head of Computer Science",
     department: "Department of Computer Science",
     college: "College of Engineering and Applied Science",
     university: "University of Cincinnati",
     office: "Digital Futures 1, Room 520C · 3080 Exploration Avenue · Cincinnati, OH 45221",
     email: "justin.zhan@uc.edu",
     phone: "(513) 556-7616",
-    headshot: "Dr. Justin.jpeg",
+    headshot: "justin-zhan.svg",
     bio: [
-      "Justin Zhan is the Fred A. &amp; Juliet Esselborn Geier Chair Professor and leads the <a class=\"text-uc-red hover:underline font-medium\" href=\"https://cincysi.si/research.html\">CincySI (Super Intelligence) Lab</a> at the University of Cincinnati. His research spans data science, artificial intelligence, biomedical informatics, information assurance, blockchain technologies, and social computing.",
+      "Justin Zhan is the Fred A. &amp; Juliet Esselborn Geier Chair Professor and leads the <a class=\"text-uc-red hover:underline font-medium\" href=\"https://cincysi.si/research.html\">CincySI (Super Intelligence)&nbsp;Lab</a> at the University of Cincinnati. His research spans data science, artificial intelligence, biomedical informatics, information assurance, blockchain technologies, and social computing.",
       "A longstanding focus of his work is how organizations can analyze data jointly while keeping individual records confidential. His research on large networks examines how communities form and what patterns of social connections can reveal about a person’s identity.",
       "In biomedical informatics, Zhan and his collaborators have modeled how cells communicate and evaluated graph neural networks for identifying potential biomarkers of glioblastoma. His recent work on AI agents examines when an agent should verify a tool’s output before acting on it.",
-      "Zhan has served as principal investigator or co-investigator on projects funded by the National Science Foundation, the Department of Defense, and the National Institutes of Health.",
+      "NSF, NIH, and the Department of Defense have supported Zhan’s research. He was a Faculty Fellow at the Air Force Research Laboratory and a Faculty Research Fellow in Bioinformatics at the FDA’s National Center for Toxicological Research.",
+      "An Arkansas Research Alliance Academy Scholar and UC Research Rainmaker, Zhan received the 2017 College Distinguished Researcher Award at <a href=\"https://www.unlv.edu/news/accomplishments/dr-justin-zhan-department-computer-science\" class=\"text-uc-red hover:underline font-medium\">UNLV</a> and the 2018 U.S. Army Mentorship Award for mentoring high school students through REAP.",
       "He has chaired the steering committees of IEEE SocialCom, IEEE PASSAT, and IEEE BioMedCom and served as editor-in-chief of the <em>International Journal of Privacy, Security and Integrity</em> and the <em>International Journal of Social Computing and Cyber-Physical Systems</em>."
-    ]
+  ]
   },
 
   // -------------------------------------------------------------------
@@ -78,7 +79,7 @@ window.SITE_DATA = {
     { label: "Home",         href: "index.html" },
     { label: "Publications", href: "publications.html" },
     { label: "Teaching",     href: "teaching.html" },
-    { label: "Grants & Honors",       href: "grants.html" }
+    { label: "Grants",       href: "grants.html" }
   ],
 
   // -------------------------------------------------------------------
