@@ -13,7 +13,7 @@
   const isTodo = url => !url || String(url).includes('#TODO');
   const emptyState = msg => `<p class="text-uc-charcoal/60 italic">${esc(msg)}</p>`;
   const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-US',
-    { year: 'numeric', month: 'short', day: 'numeric' });
+    { month: 'long', year: 'numeric' });
 
   const ICONS = {
     scholar:  `<svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82L12 17l-7-3.82z"/></svg>`,
@@ -146,7 +146,7 @@
 
     'pub-preview'(el) {
       if (!D.publications || !D.publications.length) return emptyState('Publications coming soon.');
-      const n = parseInt(el.dataset.limit, 10) || 3;
+      const n = parseInt(el.dataset.limit, 10) || 4;
       const sorted = [...D.publications].sort((a, b) => b.year - a.year).slice(0, n);
       return sorted.map(p => `
         <li class="flex gap-3 sm:gap-4 py-4 border-b border-uc-charcoal/10 last:border-0">
