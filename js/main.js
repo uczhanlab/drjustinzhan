@@ -501,7 +501,7 @@
       const past    = D.teaching.filter(c => c.term === 'Past');
       const renderList = items => items.map(c => `
         <li class="flex gap-3 sm:gap-4 py-3 border-b border-uc-slate last:border-0">
-          <span class="shrink-0 w-16 sm:w-20 text-xs font-mono font-semibold text-uc-red pt-0.5">${c.code === '—' ? '' : esc(c.code)}</span>
+          <span class="shrink-0 w-16 sm:w-20 text-xs font-mono font-semibold text-uc-red pt-0.5" ${c.code === '—' ? 'hidden' : ''}>${c.code === '—' ? '' : esc(c.code)}</span>
           <div class="flex-1 min-w-0">
             <p class="font-serif font-semibold text-uc-charcoal leading-snug">${esc(c.title)}</p>
             <p class="text-sm text-uc-charcoal/80 mt-1">${esc(c.level)}</p>
@@ -509,10 +509,10 @@
         </li>`).join('');
       return `
         ${current.length ? `
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-uc-red mb-3">Selected Courses</h3>
+          <h3 class="text-base font-semibold text-uc-red mb-3">Current Courses</h3>
           <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6 mb-8">${renderList(current)}</ul>` : ''}
         ${past.length ? `
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-uc-charcoal/50 mb-3">Previously Taught</h3>
+          <h3 class="text-base font-semibold text-uc-charcoal/80 mb-3">Previously Taught</h3>
           <ul class="bg-white rounded-xl ring-1 ring-black/5 px-4 sm:px-6">${renderList(past)}</ul>` : ''}`;
     },
 
