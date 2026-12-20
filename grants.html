@@ -13,6 +13,28 @@
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
     h1, h2, h3, .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+
+    .grant-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px 24px;
+      align-items: baseline;
+      padding-block: 20px;
+    }
+    .grant-role, .grant-amount { text-align: right; font-variant-numeric: tabular-nums; }
+    .grant-role { color: #49494d; }
+    .grant-amount { white-space: nowrap; }
+    @media (max-width: 767px) {
+      .grant-row { gap: 5px 10px; padding-block: 16px; }
+      .grant-row h2, .grant-agency { grid-column: 1 / -1; }
+      .grant-agency { grid-row: 2; }
+      .grant-row .grant-role, .grant-row .grant-amount { font-size: 13px; margin-top: 4px; }
+      .grant-role { text-align: left; }
+    }
+    @media (max-width: 359px) {
+      .grant-row { grid-template-columns: 1fr; }
+      .grant-amount { text-align: left; }
+    }
   </style>
 </head>
 <body class="bg-uc-slate text-uc-charcoal antialiased min-h-screen flex flex-col">
@@ -22,8 +44,8 @@
   <main class="flex-1 max-w-4xl w-full mx-auto px-5 sm:px-8 py-12 md:py-20">
 
     <h1 class="font-serif text-4xl md:text-5xl font-bold">Grants & Funded Projects</h1>
-    <p class="mt-4 text-lg text-uc-charcoal/80 leading-relaxed max-w-2xl">
-      Selected funded research from the National Science Foundation, Department of Defense, National Institutes of Health, and other agencies.
+    <p class="mt-4 pl-1 text-lg text-uc-charcoal/80 leading-relaxed">
+      Selected projects supported by the NSF, NIH, Department of Defense, and other sponsors.
     </p>
 
     <div data-render="grants" class="mt-12"></div>
