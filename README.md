@@ -5,7 +5,6 @@ A static site with no build step. Upload the folder to any static host (GitHub P
 ```
 drjustinzhan/
 ├── index.html         Home and biography
-├── research.html      Research interests
 ├── teaching.html      Courses taught
 ├── js/
 │   ├── data.js        ✏️ ALL CONTENT. This is the only file you normally edit.
@@ -29,9 +28,7 @@ Open `js/data.js` in any text editor and change the text between the quotation m
 scholar: { label: "Google Scholar", url: "https://scholar.google.com/citations?user=XXXX" },
 ```
 
-**Add or edit a research area.** Copy one `{ title, description, keywords }` block inside `researchAreas`.
-
-**Change the biography.** Edit the paragraphs under `person.bio`.
+**Change the biography or research summary.** Edit the paragraphs under `person.bio`.
 
 Save the file and refresh the browser. Nothing else needs to change.
 
