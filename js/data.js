@@ -15,8 +15,8 @@
    ADD A PATENT  →  copy one block inside `patents`
      { number: "US XX,XXX,XXX", title: "...", inventors: "...", issued: "2026", link: "" },
 
-   ADD A COURSE  →  copy one line inside `teaching`
-     { term: "Spring 2027", code: "CS 6000", title: "...", level: "Graduate" },
+   ADD A COURSE  →  copy one entry inside `teaching`
+     { term: "Current", code: "CS 6000", title: "...", level: "Graduate", description: "..." },
 
    ADD OR CHANGE A LINK  →  replace "#TODO" with the real URL
      scholar: { label: "Google Scholar", url: "https://scholar.google.com/citations?user=XXXX" },
@@ -211,16 +211,26 @@ window.SITE_DATA = {
   // TEACHING
   // -------------------------------------------------------------------
   teaching: [
-    { term: "Current", code: "CS 5001", title: "Senior Design I",                  level: "Undergraduate" },
-    { term: "Current", code: "CS 5002", title: "Senior Design II",                 level: "Undergraduate" },
-    { term: "Current", code: "CS 7001", title: "Computer Science Seminar I",       level: "Graduate" },
-    { term: "Current", code: "CS 7002", title: "Computer Science Seminar II",      level: "Graduate" },
-    { term: "Current", code: "CS 7063", title: "Advanced Machine Learning",        level: "Graduate" },
-    { term: "Current", code: "CS 7064", title: "Trustworthy Machine Learning",     level: "Graduate" },
-    { term: "Past",    code: "—",       title: "Artificial Intelligence",          level: "Graduate" },
-    { term: "Past",    code: "—",       title: "Information Security and Privacy", level: "Graduate" },
-    { term: "Past",    code: "—",       title: "Blockchain Technologies",          level: "Graduate" },
-    { term: "Past",    code: "—",       title: "Foundational Programming",         level: "Undergraduate" }
+    { term: "Current", code: "CS 5001", title: "Senior Design I", level: "Undergraduate",
+      description: "Students work with a faculty adviser to define a design problem, identify requirements, and plan a computing project." },
+    { term: "Current", code: "CS 5002", title: "Senior Design II", level: "Undergraduate",
+      description: "Students complete the detailed design and implement the project they proposed in Senior Design I." },
+    { term: "Current", code: "CS 7001", title: "Computer Science Seminar I", level: "Graduate",
+      description: "Faculty, visiting researchers, and graduate students present work in progress and introduce the skills needed to conduct research." },
+    { term: "Current", code: "CS 7002", title: "Computer Science Seminar II", level: "Graduate",
+      description: "The second seminar focuses on ongoing research projects presented by faculty and visiting scholars." },
+    { term: "Current", code: "CS 7063", title: "Advanced Machine Learning", level: "Graduate",
+      description: "Students examine how kernel methods, regularization, and sample size affect learning, with applications to ranking and clustering." },
+    { term: "Current", code: "CS 7064", title: "Trustworthy Machine Learning", level: "Graduate",
+      description: "Students examine how to assess a model’s reliability, fairness, and robustness when it encounters unfamiliar data." },
+    { term: "Past", title: "Artificial Intelligence", level: "Graduate",
+      description: "The course explores how intelligent systems search for solutions, represent knowledge, and reason under uncertainty." },
+    { term: "Past", title: "Information Security and Privacy", level: "Graduate",
+      description: "Students examine how to protect sensitive information and limit what others can infer from shared data." },
+    { term: "Past", title: "Blockchain Technologies", level: "Graduate",
+      description: "The course examines how distributed ledgers record transactions and how participants agree on a shared history." },
+    { term: "Past", title: "Foundational Programming", level: "Undergraduate",
+      description: "Students learn to break problems into steps, write programs using loops and functions, and find errors in their code." }
   ],
 
   // -------------------------------------------------------------------
