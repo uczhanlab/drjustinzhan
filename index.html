@@ -55,18 +55,68 @@
     @media (min-width: 768px) and (max-width: 1150px) {
       .contact figcaption { padding-inline: 12px; font-size: 13px; }
     }
+    .bio-body { padding-top: 16px; }
+    #bio-toggle { display: none; }
+    .recent {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: start;
+      align-items: center;
+      gap: 24px 12px;
+    }
+    .recent ul { grid-column: 1 / -1; }
+    .recent > a { grid-area: 1 / 2; }
     @media (max-width: 767px) {
-      .profile { grid-template-columns: 1fr; grid-template-rows: auto; gap: 18px; padding: 24px 16px 28px; }
+      main .profile, main .home-content, main .stats-wrap { padding-inline: clamp(20px, 6.4vw, 32px); }
+      .profile { grid-template-columns: 1fr; grid-template-rows: auto; gap: 20px; padding-block: 24px 16px; }
       .appointment h1 { font-size: clamp(24px, 7vw, 28px); }
       .appointment p { font-size: 14px; }
       .portrait { grid-area: auto; padding: 0; }
-      .contact { max-width: 360px; margin: auto; }
-      .contact img { aspect-ratio: 1.04; object-position: 50% 6%; }
-      .contact figcaption { padding-inline: 18px; }
-      .contact address { margin-top: 8px; }
+      .contact { display: grid; grid-template-columns: clamp(90px, 29vw, 120px) 1fr; }
+      .contact img { height: 100%; min-height: 0; aspect-ratio: 4/5; object-position: center 10%; }
+      .contact figcaption { display: flex; flex-direction: column; padding: 12px; gap: 3px; justify-content: center; }
+      .contact address { margin-top: 5px; font-size: 12px; line-height: 1.45; }
+      #bio-more { display: grid; grid-template-rows: 1fr; }
+      #bio-more[inert] { grid-template-rows: 0fr; }
+      .bio-body { overflow: hidden; min-height: 0; padding: 0; }
+      .bio-body p:first-child { padding-top: 16px; }
+      #bio-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        margin-top: 4px;
+        color: #bd001c;
+        font-weight: 600;
+      }
+      #bio-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .recent { grid-template-columns: 1fr; gap: 0; }
+      .recent h2 { font-size: clamp(21px, 6.2vw, 24px); margin-bottom: 16px; }
+      .recent ul { border-radius: 12px 12px 0 0; }
+      .recent > a {
+        grid-area: auto;
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding-left: calc(1.25rem + 34px + 1rem);
+        background: white;
+        border-top: 1px solid #e4e4e5;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 1px 1px #0001, 0 0 0 1px #0000000c;
+      }
+      .recent li > span { width: 34px; }
+      .recent strong { white-space: nowrap; }
     }
-    @media (max-width: 355px) {
-      .contact figcaption { font-size: 12px; }
+    @media (max-width: 639px) {
+      .recent > a { padding-left: calc(1.25rem + 34px + .75rem); }
+    }
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+      #bio-more { transition: grid-template-rows 200ms ease; }
+      #bio-toggle svg { transition: transform 200ms ease; }
+    }
+    @media print {
+      #bio-more[inert] { display: block; }
+      #bio-toggle { display: none; }
     }
   </style>
 </head>
@@ -85,13 +135,13 @@
 
     <!-- ── Impact stats banner ── -->
     <section class="bg-uc-charcoal py-10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="stats-wrap max-w-6xl mx-auto px-5 sm:px-8">
         <div data-render="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
     <!-- ── News + Recent Publications (side-by-side on desktop) ── -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-14 grid gap-12 lg:grid-cols-2">
+    <section class="home-content max-w-6xl mx-auto px-5 sm:px-8 py-14 grid gap-12 lg:grid-cols-2">
 
       <!-- News feed -->
       <div>
@@ -102,12 +152,10 @@
       </div>
 
       <!-- Recent publications -->
-      <div>
-        <div class="flex items-center justify-between gap-3 mb-6">
-          <h2 class="font-serif text-2xl font-bold">Recent Publications</h2>
-          <a href="publications.html" class="text-sm font-semibold text-uc-red hover:text-uc-deep whitespace-nowrap">View publications →</a>
-        </div>
+      <div class="recent">
+        <h2 class="font-serif text-2xl font-bold">Recent Publications</h2>
         <ul data-render="pub-preview" data-limit="4" class="divide-y divide-uc-charcoal/10 bg-white rounded-xl ring-1 ring-black/5 shadow-sm px-5"></ul>
+        <a href="publications.html" class="text-sm font-semibold text-uc-red hover:text-uc-deep whitespace-nowrap">View publications →</a>
       </div>
 
     </section>
